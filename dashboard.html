@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard | EduPilot AI{% endblock %}
+{% block content %}
+<div class="welcome"><div><p class="eyebrow">YOUR LEARNING OVERVIEW</p><h1>Welcome back, {{ session.get('user_name') }}! 👋</h1><p>Ready to make progress toward your academic goals?</p></div><a class="btn" href="{{ url_for('tasks') }}">＋ Add a study task</a></div>
+<div class="stats">
+<div class="stat-card"><span>Study tasks</span><strong>{{ task_count }}</strong><small>Total tasks created</small></div>
+<div class="stat-card"><span>Completed tasks</span><strong>{{ completed }}</strong><small>Marked as completed</small></div>
+<div class="stat-card"><span>Quiz accuracy</span><strong>{{ average }}%</strong><small>Based on your saved quiz attempts</small></div>
+<div class="stat-card"><span>Learning assistant</span><strong>Ready</strong><small>Demo mode unless Gemini is configured</small></div>
+</div>
+<div class="two-col"><div class="panel"><div class="panel-head"><h2>Recent study tasks</h2><a href="{{ url_for('tasks') }}">View all →</a></div>
+{% for task in tasks %}<div class="task-row"><div><strong>{{ task.title }}</strong><small>{{ task.subject }} · Due {{ task.due_date or 'Not set' }}</small></div><span class="status {{ task.status|lower }}">{{ task.status }}</span></div>{% else %}<div class="empty">No tasks yet. Add your first study task.</div>{% endfor %}</div>
+<div class="panel"><div class="panel-head"><h2>Recent quiz results</h2><a href="{{ url_for('quiz') }}">Take quiz →</a></div>
+{% for q in quizzes %}<div class="task-row"><div><strong>{{ q.topic }}</strong><small>{{ q.created_at.strftime('%d %b %Y') }}</small></div><strong>{{ q.score }}/{{ q.total }}</strong></div>{% else %}<div class="empty">Your quiz results will appear here after your first attempt.</div>{% endfor %}</div></div>
+<div class="notice"><strong>Privacy note:</strong> Your account data is stored locally in this application's SQLite database. Do not use real sensitive student records in this learning version.</div>
+{% endblock %}

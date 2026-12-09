@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Register | EduPilot AI{% endblock %}
+{% block content %}<div class="auth-card"><div class="brand large">✦ EduPilot <span>AI</span></div><h1>Create your account</h1><p class="muted">Start organizing your academic life.</p>
+<form method="post"><label>Full name</label><input name="name" required placeholder="Your name"><label>Email address</label><input type="email" name="email" required placeholder="you@example.com"><label>Password (minimum 6 characters)</label><input type="password" name="password" minlength="6" required><button class="btn full">Create account</button></form><p class="center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></div>{% endblock %}

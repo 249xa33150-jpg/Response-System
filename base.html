@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EduPilot AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">✦ EduPilot <span>AI</span></a>
+    <p class="side-label">LEARNING SPACE</p>
+    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+    <a href="{{ url_for('syllabus') }}">▤ My Syllabus</a>
+    <a href="{{ url_for('tasks') }}">◷ Study Planner & Tasks</a>
+    <a href="{{ url_for('tutor') }}">✧ AI Tutor</a>
+    <a href="{{ url_for('quiz') }}">✓ Quiz Center</a>
+    <a href="{{ url_for('analytics') }}">▥ Performance</a>
+    <div class="side-bottom"><small>Signed in as</small><strong>{{ session.get('user_name') }}</strong><a href="{{ url_for('logout') }}">↪ Log out</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span>Academic Success Workspace</span><span class="user-pill">● {{ session.get('user_name') }}</span></header>
+    <section class="content">
+{% else %}
+<main class="auth-wrap">
+{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+{% if session.get('user_id') %}
+    </section>
+  </main>
+</div>
+{% else %}
+</main>
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
